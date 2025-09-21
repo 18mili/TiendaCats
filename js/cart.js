@@ -1,4 +1,3 @@
-// Gestión de carrito (localStorage)
 window.Cart = (function () {
   const KEY = "cart";
 

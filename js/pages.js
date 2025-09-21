@@ -1,4 +1,3 @@
-// Lógica por página (detecta por body[data-page])
 document.addEventListener('DOMContentLoaded', () => {
   const page = document.body.dataset.page;
   if (page === 'home' || page === 'productos') renderProductsGrid();
@@ -7,14 +6,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (page === 'login') initLogin();
   if (page === 'registro') initRegister();
   if (page === 'blog') renderBlog();
-  // actualizar contador cuando se agrega un item
   document.addEventListener('cart:updated', () => {
     const el = document.getElementById('cart-count');
     if (el) el.textContent = Cart.getCount();
   });
 });
 
-// ===== Productos (grid) =====
 function renderProductsGrid() {
   const list = document.getElementById('products-grid');
   if (!list) return;
@@ -43,7 +40,6 @@ function renderProductsGrid() {
   });
 }
 
-// ===== Detalle de producto =====
 function renderProductDetail() {
   const id = Number(qs('id'));
   const p = APP_DATA.products.find(x => x.id === id);
@@ -72,7 +68,6 @@ function renderProductDetail() {
   });
 }
 
-// ===== Carrito =====
 function renderCart() {
   const tbody = document.querySelector('#cart-table tbody');
   const totalEl = document.getElementById('cart-total');
@@ -95,7 +90,6 @@ function renderCart() {
     </tr>`).join('');
   totalEl.textContent = toCLP(Cart.getTotal());
 
-  // eventos
   tbody.addEventListener('input', (e) => {
     if (e.target.classList.contains('qty')) {
       const id = Number(e.target.dataset.id);
@@ -116,7 +110,6 @@ function renderCart() {
   });
 }
 
-// ===== Login / Registro (simples en localStorage) =====
 function initLogin() {
   const form = document.getElementById('login-form');
   form.addEventListener('submit', (e)=> {
@@ -147,7 +140,6 @@ function initRegister() {
   });
 }
 
-// ===== Blog =====
 function renderBlog() {
   const list = document.getElementById('blog-list');
   list.innerHTML = APP_DATA.blog.map(p => `

@@ -1,7 +1,4 @@
-// Datos de ejemplo para productos y usuarios
 
-
-// Validaciones
 if (code === '' || code.length < 3) {
 document.getElementById('product-code-error').textContent = 'Código requerido y debe tener al menos 3 caracteres.';
 isValid = false;
@@ -40,15 +37,11 @@ isValid = false;
 
 if (isValid) {
 showAlert('Formulario de producto válido. ¡Listo para enviar!');
-// Aquí se podría añadir la lógica para guardar el producto
 form.reset();
 }
-}
 
 
-// Event Listeners
 document.addEventListener('DOMContentLoaded', () => {
-// Manejar la navegación entre secciones
 document.querySelectorAll('.sidebar a').forEach(link => {
 link.addEventListener('click', (e) => {
 e.preventDefault();
@@ -61,16 +54,13 @@ document.getElementById(`${sectionId}-section`).style.display = 'block';
 });
 
 
-// Mostrar el formulario de nuevo producto
 document.getElementById('show-add-product-form').addEventListener('click', () => {
 const formContainer = document.getElementById('product-form-container');
 formContainer.style.display = 'block';
 });
 
 
-// Validar el formulario de producto al enviar
 document.getElementById('product-form').addEventListener('submit', validateProductForm);
-// Iniciar la página
 renderProductsTable();
 renderUsersTable();
 populateCategorySelect();

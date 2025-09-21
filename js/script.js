@@ -1,4 +1,3 @@
-// Arreglo de productos
 card.classList.add('product-card');
 card.innerHTML = `
 <img src="${product.image}" alt="${product.name}">
@@ -7,11 +6,10 @@ card.innerHTML = `
 <button onclick="addToCart(${product.id})">Añadir al carrito</button>
 `;
 productsGrid.appendChild(card);
-});
-}
 
 
-// Validación del formulario de contacto
+
+
 function handleContactForm(event) {
 event.preventDefault();
 const form = event.target;
@@ -20,9 +18,7 @@ const correo = form.correo.value.trim();
 const comentario = form.comentario.value.trim();
 const emailRegex = /@(duoc\.cl|profesor\.duoc\.cl|gmail\.com)$/;
 let isValid = true;
-// Limpiar errores previos
 document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
-// Validar nombre
 if (nombre === '') {
 document.getElementById('nombre-error').textContent = 'El nombre es requerido.';
 isValid = false;
@@ -30,7 +26,6 @@ isValid = false;
 document.getElementById('nombre-error').textContent = 'El nombre no debe exceder los 100 caracteres.';
 isValid = false;
 }
-// Validar correo
 if (correo !== '' && !emailRegex.test(correo)) {
 document.getElementById('correo-error').textContent = 'Correo inválido. Solo se permiten dominios de duoc.cl, profesor.duoc.cl y gmail.com.';
 isValid = false;
@@ -38,7 +33,6 @@ isValid = false;
 document.getElementById('correo-error').textContent = 'El correo no debe exceder los 100 caracteres.';
 isValid = false;
 }
-// Validar comentario
 if (comentario === '') {
 document.getElementById('comentario-error').textContent = 'El comentario es requerido.';
 isValid = false;
@@ -53,7 +47,6 @@ form.reset();
 }
 
 
-// Event listeners
 document.addEventListener('DOMContentLoaded', () => {
 renderProducts();
 updateCartCount();
