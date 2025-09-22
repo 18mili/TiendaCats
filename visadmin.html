@@ -1,89 +1,65 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Panel de Administrador</title>
-  <link rel="icon" type="image/jpeg" href="images/logo.jpg">
-  <link rel="stylesheet" href="css/admin.css" />
+
+  <link rel="icon" type="image/png" href="images/logo.png">
+
+  <link rel="preload" href="css/style.css" as="style">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
 </head>
-<body>
-  <div class="admin-container">
-    <aside class="sidebar">
-      <h2>Admin Panel</h2>
-      <nav>
-        <ul>
-          <li><a href="#" data-section="products">Productos</a></li>
-          <li><a href="#" data-section="users">Usuarios</a></li>
-        </ul>
-      </nav>
-    </aside>
+<body data-page="admin">
 
-    <main class="content">
-      <h1>¡HOLA Administrador!</h1>
+  <main class="container">
+    <h1 class="mt-2">¡HOLA Administrador!</h1>
 
-      <!-- Sección de Productos -->
-      <section id="products-section" class="active-section">
-        <h2>Gestión de Productos</h2>
-        <button id="show-add-product-form">Nuevo Producto</button>
-        <div id="product-form-container" class="form-container" style="display:none;">
-          <h3>Agregar/Editar Producto</h3>
-          <form id="product-form">
-            <div class="form-group">
-              <label for="product-code">Código:</label>
-              <input type="text" id="product-code" name="code" />
-              <span id="product-code-error" class="error-message"></span>
-            </div>
-            <div class="form-group">
-              <label for="product-name">Nombre:</label>
-              <input type="text" id="product-name" name="name" />
-              <span id="product-name-error" class="error-message"></span>
-            </div>
-            <div class="form-group">
-              <label for="product-description">Descripción:</label>
-              <textarea id="product-description" name="description"></textarea>
-              <span id="product-description-error" class="error-message"></span>
-            </div>
-            <div class="form-group">
-              <label for="product-price">Precio:</label>
-              <input type="number" id="product-price" name="price" step="0.01" />
-              <span id="product-price-error" class="error-message"></span>
-            </div>
-            <div class="form-group">
-              <label for="product-stock">Stock:</label>
-              <input type="number" id="product-stock" name="stock" step="1" />
-              <span id="product-stock-error" class="error-message"></span>
-            </div>
-            <div class="form-group">
-              <label for="product-critical-stock">Stock Crítico (Opcional):</label>
-              <input type="number" id="product-critical-stock" name="critical-stock" step="1" />
-              <span id="product-critical-stock-error" class="error-message"></span>
-            </div>
-            <div class="form-group">
-              <label for="product-category">Categoría:</label>
-              <select id="product-category" name="category"></select>
-              <span id="product-category-error" class="error-message"></span>
-            </div>
-            <div class="form-group">
-              <label for="product-image">Imagen (Opcional):</label>
-              <input type="text" id="product-image" name="image" />
-            </div>
-            <button type="submit">Guardar Producto</button>
-          </form>
+    <nav class="tabs mt-2">
+      <a href="#tab-productos" class="tab active" data-tab="productos">Productos</a>
+      <a href="#tab-usuarios" class="tab" data-tab="usuarios">Usuarios</a>
+    </nav>
+
+    <section id="tab-productos" class="card mt-2">
+      <div class="p">
+        <div class="flex between center">
+          <h2>Gestión de Productos</h2>
+          <button id="btn-nuevo" class="btn">Nuevo Producto</button>
         </div>
+        <div id="tabla-productos" class="mt-2"></div>
+      </div>
+    </section>
 
-        <div id="products-list-container"></div>
-      </section>
+    <section id="tab-usuarios" class="card mt-2 hidden">
+      <div class="p">
+        <h2>Mantenedor de Usuarios</h2>
+        <div id="form-usuario" class="mt-2"></div>
+      </div>
+    </section>
+  </main>
 
-      <!-- Sección de Usuarios -->
-      <section id="users-section" style="display:none;">
-        <h2>Gestión de Usuarios</h2>
-        <div id="users-list-container"></div>
-      </section>
-    </main>
-  </div>
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/common.js" defer></script>
 
-  <!-- Ruta corregida -->
-  <script src="js/administrador.js"></script>
+  <script src="js/administrador.js" defer></script>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      renderShell('admin');
+
+      const tabs = document.querySelectorAll('.tab');
+      const panes = [document.getElementById('tab-productos'), document.getElementById('tab-usuarios')];
+      tabs.forEach(t => t.addEventListener('click', e => {
+        e.preventDefault();
+        tabs.forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        panes.forEach(p => p.classList.add('hidden'));
+        const pane = document.querySelector(`#tab-${t.dataset.tab}`);
+        pane && pane.classList.remove('hidden');
+      }));
+    });
+  </script>
 </body>
 </html>
