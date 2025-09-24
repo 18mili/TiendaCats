@@ -47,7 +47,7 @@
             <label for="phone">TELEFONO (opcional)</label>
             <input id="phone" name="phone" type="tel" autocomplete="tel"
               placeholder="Ej: +56912345678"
-              pattern="^[+\\d][\\d\\s-]{7,15}$"
+              pattern="^[+\d][\d\s-]{7,15}$"
               title="Ej: +56912345678" />
             <div class="error" id="e-phone"></div>
           </div>
@@ -127,12 +127,12 @@
 
       let ok = true;
       if (!data.name) { ok=false; document.getElementById('e-name').textContent = "Ingresa tu nombre completo."; }
-      const emailRe = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRe.test(data.email)) { ok=false; document.getElementById('e-email').textContent = "Correo inválido."; }
       if (data.email !== data.email2) { ok=false; document.getElementById('e-email2').textContent = "Los correos no coinciden."; }
       if (data.password.length < 6) { ok=false; document.getElementById('e-password').textContent = "Mínimo 6 caracteres."; }
       if (data.password !== data.password2) { ok=false; document.getElementById('e-password2').textContent = "Las contraseñas no coinciden."; }
-      if (data.phone && !/^[+\\d][\\d\\s-]{7,15}$/.test(data.phone)) {
+      if (data.phone && !/^[+\d][\d\s-]{7,15}$/.test(data.phone)) {
         ok=false; document.getElementById('e-phone').textContent = "Teléfono inválido.";
       }
       if (!data.region) { ok=false; document.getElementById('e-region').textContent = "Selecciona una región."; }
